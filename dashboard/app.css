@@ -1,7 +1,17 @@
 /* Token Radar — Persona-inspired theme. Black canvas, signature red, white ink:
    sharp diagonal cuts, halftone dots, heavy display type and a red offset shadow.
    Same class names and layout as before, so the page's behaviour is unchanged.
-   Five palette values, one display stack, two radii; everything else is spacing. */
+   Five palette values, one display stack, two radii; everything else is spacing.
+   Display type is Anton (OFL, subset to printable ASCII, bundled at
+   fonts/anton.woff2 — see FONTS.md): the heavy condensed headline face of the
+   Persona series. Body stays a clean system sans, numbers stay monospace. */
+@font-face {
+  font-family: 'Anton';
+  src: url('fonts/anton.woff2') format('woff2');
+  font-weight: 400 900;
+  font-style: normal;
+  font-display: swap;
+}
 :root {
   --canvas: #0b0b0d;
   --surface: #141416;
@@ -16,7 +26,7 @@
   --negative: #ff4d5e;
   --radius-control: 2px;
   --radius-panel: 2px;
-  --font-display: "Arial Black", "Helvetica Neue", Impact, "Segoe UI", sans-serif;
+  --font-display: 'Anton', "Arial Black", "Helvetica Neue", Impact, "Segoe UI", sans-serif;
   --font-body: system-ui, -apple-system, "Segoe UI", sans-serif;
   --font-num: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
   --step-1: 4px;
@@ -110,7 +120,7 @@ a { color: var(--red-bright); }
 .field input:focus, .field select:focus { border-color: var(--red); outline: none; }
 .field input { min-width: 260px; }
 .tabs { display: flex; gap: 0; padding: 0; border: 1px solid var(--border); background: #000; }
-.tabs button { min-height: 38px; padding: 0 var(--step-4); border: 0; background: transparent; color: var(--muted); font-weight: 700; text-transform: uppercase; letter-spacing: 0.06em; font-size: 13px; }
+.tabs button { min-height: 38px; padding: 0 var(--step-4); border: 0; background: transparent; color: var(--muted); font-family: var(--font-display); font-weight: 400; text-transform: uppercase; letter-spacing: 0.06em; font-size: 14px; }
 .tabs button[aria-pressed="true"] { background: var(--red); color: #fff; clip-path: polygon(8px 0, 100% 0, calc(100% - 8px) 100%, 0 100%); }
 .count { margin-left: auto; color: var(--muted); font-size: 13px; align-self: center; }
 
@@ -119,7 +129,7 @@ a { color: var(--red-bright); }
 table { width: 100%; border-collapse: collapse; font-size: 14px; }
 th, td { padding: var(--step-3) var(--step-3); border-bottom: 1px solid var(--border); text-align: left; vertical-align: middle; }
 tbody tr:last-child td { border-bottom: 0; }
-th { color: var(--ink); font-size: 12px; font-weight: 700; white-space: nowrap; text-transform: uppercase; letter-spacing: 0.08em; }
+th { color: var(--ink); font-family: var(--font-display); font-size: 13px; font-weight: 400; white-space: nowrap; text-transform: uppercase; letter-spacing: 0.08em; }
 th button { display: inline-flex; align-items: center; gap: var(--step-1); border: 0; background: none; padding: 0; color: inherit; font: inherit; }
 th button:hover { color: var(--red-bright); }
 tbody tr { cursor: pointer; }
@@ -147,7 +157,7 @@ tbody tr[data-selected="true"] { background: rgba(230, 0, 18, 0.16); box-shadow:
 .mult-chip b { color: var(--red-bright); font-weight: 700; }
 .empty { padding: var(--step-7) var(--step-5); text-align: center; display: grid; gap: var(--step-3); justify-items: center; }
 .empty p { color: var(--muted); }
-.button { min-height: 38px; padding: 0 var(--step-4); border: 1px solid var(--border); border-radius: var(--radius-control); background: var(--surface-2); color: var(--ink); font-weight: 700; text-transform: uppercase; letter-spacing: 0.06em; }
+.button { min-height: 38px; padding: 0 var(--step-4); border: 1px solid var(--border); border-radius: var(--radius-control); background: var(--surface-2); color: var(--ink); font-family: var(--font-display); font-weight: 400; text-transform: uppercase; letter-spacing: 0.06em; font-size: 14px; }
 .button.primary { background: var(--red); border-color: var(--red); color: #fff; clip-path: polygon(8px 0, 100% 0, calc(100% - 8px) 100%, 0 100%); }
 
 .detail {
@@ -159,7 +169,7 @@ tbody tr[data-selected="true"] { background: rgba(230, 0, 18, 0.16); box-shadow:
 .detail-head { display: flex; align-items: start; justify-content: space-between; gap: var(--step-4); }
 .detail-head > div { min-width: 0; }
 .detail-head .sub { overflow-wrap: anywhere; }
-.close { flex: none; min-width: 32px; min-height: 32px; padding: 0 var(--step-2); white-space: nowrap; border: 1px solid var(--red); border-radius: var(--radius-control); background: #000; color: var(--ink); font-weight: 700; text-transform: uppercase; letter-spacing: 0.06em; font-size: 12px; }
+.close { flex: none; min-width: 32px; min-height: 32px; padding: 0 var(--step-2); white-space: nowrap; border: 1px solid var(--red); border-radius: var(--radius-control); background: #000; color: var(--ink); font-family: var(--font-display); font-weight: 400; text-transform: uppercase; letter-spacing: 0.06em; font-size: 14px; }
 .detail h2 { margin-top: var(--step-1); }
 .detail .sub { margin-top: var(--step-1); }
 .detail-section { margin-top: var(--step-5); padding-top: var(--step-4); border-top: 1px solid var(--border); }
